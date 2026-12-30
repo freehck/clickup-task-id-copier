@@ -10,8 +10,8 @@ export interface FormatOptions {
 /** The text that becomes the link: the title, optionally prefixed with "[id]". */
 export function linkText(t: Task, { includeId }: FormatOptions): string {
   if (!includeId) return t.title;
-  const tag = `[${t.id}]`;
-  return t.title.toLowerCase().startsWith(tag.toLowerCase()) ? t.title : `${tag} ${t.title}`;
+  const tag = `${t.id}`;
+  return t.title.toLowerCase().startsWith(tag.toLowerCase()) ? t.title : `${tag}`;
 }
 
 export const escapeHtml = (s: string) =>
